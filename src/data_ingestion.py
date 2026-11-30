@@ -8,7 +8,8 @@ def data_ingestion():
         ''' 
         * Problem Statement: To Predict the Preventive maintenance for coal mine application.
 
-        * Independent Column (X):  'record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+        * Independent Column (X):  'record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+        'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
        'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
        'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
        'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
