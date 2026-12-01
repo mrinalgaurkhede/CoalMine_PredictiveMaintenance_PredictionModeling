@@ -11,5 +11,5 @@ def model_evaluate(y_test, y_pred):
         return report
     
     except Exception as e:
-        logger.exception(f"Error in model_evaluate : {e}")
+        logger.exception(f"Error in model_evaluation : {e}")
     raise
