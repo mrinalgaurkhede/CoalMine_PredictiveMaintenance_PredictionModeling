@@ -1,3 +1,4 @@
+from pathlib import Path
 from sklearn.model_selection import train_test_split 
 from sklearn.preprocessing import MinMaxScaler,OneHotEncoder 
 from sklearn.pipeline import Pipeline 
@@ -5,6 +6,18 @@ from sklearn.compose import ColumnTransformer
 from imblearn.over_sampling import SMOTE 
 from sklearn.impute import SimpleImputer,KNNImputer 
 from src.logger import logger 
+import pickle
+
+# Define path_lib
+path_lib = Path(__file__).parent.parent
+
+# Define path for logs and models
+path_logs = path_lib /'logs'
+path_models = path_lib /'models'
+
+# If folders does not exist create them
+path_logs.mkdir(parents = True, exist_ok = True)
+path_models.mkdir(parents = True, exist_ok = True)
 
 def data_preprocessing(df):
     try:
@@ -51,7 +64,13 @@ def data_preprocessing(df):
         # Step9: Use transformer on train and test data 
         X_train_transform = transformer.fit_transform(X_train) # Seen Data
         X_test_transform = transformer.transform(X_test)       # Unseen Data
-        
+
+        # Save transformer pkl file
+        transformer_path = path_models/"transformer.pkl"
+
+        with open(transformer_path, "wb") as f:
+            pickle.dump(transformer, f)
+            
         logger.info(f'Transform Train Data Shape: {X_train_transform.shape} | Transform Test Data Shape: {X_test_transform.shape}')
 
         # Step10: Use SMOTE Technique to balance target column 
